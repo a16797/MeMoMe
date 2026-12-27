@@ -203,6 +203,19 @@ class Test_annotateMissingDbs(unittest.TestCase):
 
 
 
+class Test_AnnotationResult(unittest.TestCase):
+
+  def testEqual(self):
+    # must be a real boolean, a tuple would always count as true
+    self.assertIs(AnnotationResult(1, 2, 3, 4) == AnnotationResult(1, 2, 3, 4), True)
+
+  def testNotEqual(self):
+    # a difference in any of the four counts is enough
+    res = AnnotationResult(1, 2, 3, 4)
+    for other in [(0, 2, 3, 4), (1, 0, 3, 4), (1, 2, 0, 4), (1, 2, 3, 0)]:
+      self.assertNotEqual(res, AnnotationResult.fromTuple(other))
+
+
 class Test_annotateEntryFunctions(unittest.TestCase):
 
   def testBiggEntry(self):
@@ -308,7 +321,7 @@ class Test_annotateID(unittest.TestCase):
     expected_annotations =  {'vmhmetabolite': ['10fthf'], 'bigg.metabolite': ['10fthf'], 'kegg.compound': ['C00234'], 'chemspider': ['109092'], 'chebi': ['15637'], 'biocyc': ['10-FORMYL-THF'], 'foodb.compound': ['FDB022345'], 'hmdb': ['HMDB0000972'], 'metanetx': ['MNXM237'], 'metlin': ['5912'], 'pubchem.compound': ['122347'], 'seed.compound': ['cpd00201'], 'cas': ['2800-34-2']}
     self.assertEqual(metabolite.annotations, expected_annotations)
     self.assertEqual(metabolite.names, ['(2S)-2-[(4-{N-[(2-amino-4-oxo-1,4,5,6,7,8-hexahydropteridin-6-yl)methyl]formamido}phenyl)formamido]pentanedioic acid', '10-FTHF', '10-Formyl-(6Rs)-tetrahydrofolic acid', '10-Formyl-H4pteglu1', '10-Formyl-THF', '10-Formyl-tetrahydrofolate', '10-Formyltetrahydrofolate', '10-Formyltetrahydrofolic acid', '10-Formyltetrahydropteroylglutamate', '10-Formyltetrahydropteroylglutamic acid', 'A', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-L-glutamate', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-L-glutamic acid', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-glutamate', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-glutamic acid', 'N10-Formyl-5,6,7,8-tetrahydrofolate', 'N10-Formyl-5,6,7,8-tetrahydrofolic acid', 'N10-Formyl-H4F', 'N10-Formyl-THF', 'N10-Formyltetrahydrofolate', 'N10-Formyltetrahydrofolic acid', 'N10-Formyltetrahydropteroylglutamate']) # the "A" comes from the test and is fine it is
-    self.assertEqual(ret, AnnotationResult(1, 1, 1, 0))
+    self.assertEqual(ret, AnnotationResult(1, 1, 1, 1))
 
 
   def testSEED_id(self):
@@ -334,7 +347,7 @@ class Test_annotateFull(unittest.TestCase):
     expected_annotations = {'bigg.metabolite': ['13dpg'], 'reactome': ['R-ALL-29800'], 'kegg.compound': ['C00236'], 'chebi': ['CHEBI:11881', 'CHEBI:16001', 'CHEBI:1658', 'CHEBI:20189', 'CHEBI:57604'], 'hmdb': ['HMDB62758'], 'inchikey': ['LJQLQCAXBUHEAZ-UWTATZPHSA-J'], 'biocyc': ['META:DPG'], 'metanetx.chemical': ['MNXM261'], 'seed.compound': ['cpd00203']}
     self.assertEqual(metabolite.annotations, expected_annotations)
     self.assertEqual(metabolite.names, ["3-Phospho-D-glyceroyl phosphate"])
-    self.assertEqual(ret, AnnotationResult(1, 1, 1, 0))
+    self.assertEqual(ret, AnnotationResult(1, 1, 1, 1))
 
 
   def testVMHAnnotate(self):
@@ -346,7 +359,7 @@ class Test_annotateFull(unittest.TestCase):
     self.assertEqual(metabolite.annotations, expected_annotations)
     print(metabolite.names)
     self.assertEqual(metabolite.names, ['(2S)-2-[(4-{N-[(2-amino-4-oxo-1,4,5,6,7,8-hexahydropteridin-6-yl)methyl]formamido}phenyl)formamido]pentanedioic acid', '10-FTHF', '10-Formyl-(6Rs)-tetrahydrofolic acid', '10-Formyl-H4pteglu1', '10-Formyl-THF', '10-Formyl-tetrahydrofolate', '10-Formyltetrahydrofolate', '10-Formyltetrahydrofolic acid', '10-Formyltetrahydropteroylglutamate', '10-Formyltetrahydropteroylglutamic acid', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-L-glutamate', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-L-glutamic acid', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-glutamate', 'N-[P-[N-[(2-amino-5,6,7,8-tetrahydro-4-Hydroxy-6-pteridinyl)methyl]formamido]benzoyl]-glutamic acid', 'N10-Formyl-5,6,7,8-tetrahydrofolate', 'N10-Formyl-5,6,7,8-tetrahydrofolic acid', 'N10-Formyl-H4F', 'N10-Formyl-THF', 'N10-Formyltetrahydrofolate', 'N10-Formyltetrahydrofolic acid', 'N10-Formyltetrahydropteroylglutamate'])
-    self.assertEqual(ret, AnnotationResult(1, 1, 1, 0))
+    self.assertEqual(ret, AnnotationResult(1, 1, 1, 1))
 
 
   def testSEEDAnnotate(self):
@@ -354,7 +367,7 @@ class Test_annotateFull(unittest.TestCase):
     metabolite.set_id('cpd00052')
     metabolite.set_annotations({'seed.compound': ['cpd00052']}, source = "test")
     ret = handleMetabolites([metabolite], db_name = "ModelSeed", allow_missing_dbs = False)
-    self.assertEqual(ret, AnnotationResult(1, 1, 1,0))
+    self.assertEqual(ret, AnnotationResult(1, 1, 1,1))
 
     self.assertEqual(metabolite.names, sorted(['ctp', "cytidine 5'-triphosphate", 'cytidine triphosphate', "cytidine-5'-triphosphate", 'cytidine-triphosphate']))
     self.assertEqual(metabolite.annotations, {'seed.compound': ['cpd00052'], 'bigg.metabolite': ['ctp'], 'kegg.compound': ['C00063'], 'metacyc.compound': ['CTP']})
@@ -367,7 +380,7 @@ class Test_annotateFull(unittest.TestCase):
     metabolite.set_annotations({'chebi': ['117228']}, source = "test")
     ret = handleMetabolites([metabolite], db_name ="ChEBI", allow_missing_dbs = False)
     expected_inchi = "InChI=1S/C20H27N3O2/c1-4-20(3)13-14-9-6-7-10-15(14)17-16(20)18(25)23(5-2)19(22-17)21-11-8-12-24/h6-7,9-10,24H,4-5,8,11-13H2,1-3H3,(H,21,22)"
-    self.assertEqual(ret, AnnotationResult(1, 0, 0,0))
+    self.assertEqual(ret, AnnotationResult(1, 0, 0,1))
     self.assertEqual(metabolite._inchi_string, expected_inchi)
 
   def testHMDBAnnotate(self):

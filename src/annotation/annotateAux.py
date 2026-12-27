@@ -117,7 +117,7 @@ class AnnotationResult():
           # don't attempt to compare against unrelated types
           return NotImplemented
 
-      return self.annotated_inchis == other.annotated_inchis and self.annotated_dbs == other.annotated_dbs and self.annotated_names == other.annotated_names, self.annotated_formulas == other.annotated_formulas
+      return self.annotated_inchis == other.annotated_inchis and self.annotated_dbs == other.annotated_dbs and self.annotated_names == other.annotated_names and self.annotated_formulas == other.annotated_formulas
 ####################################
 
 

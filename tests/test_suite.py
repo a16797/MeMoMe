@@ -21,6 +21,7 @@ from debugTests import *
 
 
 fast_tests = [Test_annotateMissingDbs,
+              Test_AnnotationResult,
               Test_annotateEntryFunctions,
               Test_annotateID,
               Test_annotateFull,
